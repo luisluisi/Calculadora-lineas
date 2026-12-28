@@ -1237,11 +1237,11 @@
       <div class="home-cards">
         <button id="btn-open-roca" class="line-card line-card--roca" type="button">
           <div class="line-card-top">
-            <span class="line-badge line-badge--roca">Paneles y mantas</span>
+            <span class="line-badge line-badge--roca">Roca</span>
             <span class="line-arrow" aria-hidden="true">→</span>
           </div>
           <h2>Línea Roca</h2>
-          <p class="line-card-sub">Capas, báscula, estufa y recepción</p>
+          
           <div class="line-card-meta">
             <span>Capas pares (6–32)</span>
             <span>Báscula (pb)</span>
@@ -1251,11 +1251,11 @@
 
         <button id="btn-open-tel" class="line-card line-card--tel" type="button">
           <div class="line-card-top">
-            <span class="line-badge line-badge--tel">Paneles y rollos</span>
+            <span class="line-badge line-badge--tel">TEL</span>
             <span class="line-arrow" aria-hidden="true">→</span>
           </div>
           <h2>Línea TEL</h2>
-          <p class="line-card-sub">Velocidad de línea y tirada total</p>
+          
           <div class="line-card-meta">
             <span>Velocidad línea (V)</span>
             <span>Tirada total (kg/h)</span>
@@ -1284,7 +1284,6 @@
             <div class="title-wrap">
               <div class="title-line">
                 <span>Línea Roca</span>
-                <span class="line-tag">Mantas</span>
               </div>
               <div class="subtitle-line">Offline · Mando seccional · Anchos en mm</div>
             </div>
@@ -1452,9 +1451,8 @@
             <div class="title-wrap">
               <div class="title-line">
                 <span>Línea TEL</span>
-                <span class="line-tag line-tag--tel">Rollos</span>
               </div>
-              <div class="subtitle-line">Offline · Paneles y rollos · Ancho en mm</div>
+              <div class="subtitle-line">Offline · Ancho en mm</div>
             </div>
           </div>
           <button class="btn-icon" type="button" data-open-settings title="Ajustes" aria-label="Abrir ajustes">⚙</button>
@@ -1584,7 +1582,7 @@
         <p class="tap-hint">Toca una casilla para abrir el teclado numérico</p>
 
         <div class="help-box">
-          <strong>Criterio de cálculo:</strong> <code>V = (n × T × 69,44) / ((100 − enc) × e_m × a_total × d)</code> con <code>a_total = (a / 1000) × bandas</code> y <code>e_m = e / 1000</code>. Tirada total: <code>(n × T × 1000) / 24</code> kg/h.
+          <strong>Criterio de cálculo:</strong> <code>V = (n × T × 69,44) / ((100 − enc) × e × a_total × d)</code> con <code>a_total = a × bandas</code>. Tirada total: <code>(n × T × 1000) / 24</code> kg/h.
         </div>
       </main>
     </section>
@@ -1677,32 +1675,32 @@
 
           <div class="formula-item">
             <div class="formula-item-title">Velocidad de estufa (Ve)</div>
-            <code class="formula-eq">Ve = T / (60 × d × e_m × a_m)</code>
+            <code class="formula-eq">Ve = T / (60 × d × e × a)</code>
             <div class="formula-desc">
-              Resultado en <strong>m/min</strong>. Variables: <strong>T</strong> tirada (kg/h), <strong>d</strong> densidad (kg/m³), <strong>e_m</strong> = e / 1000 (m), <strong>a_m</strong> = a / 1000 (m).
+              Resultado en <strong>m/min</strong>. Variables: <strong>T</strong> tirada (kg/h), <strong>d</strong> densidad (kg/m³), <strong>e</strong> espesor, <strong>a</strong> ancho de producto.
             </div>
           </div>
 
           <div class="formula-item">
             <div class="formula-item-title">Peso de báscula (pb)</div>
-            <code class="formula-eq">pb = (ar_m × largo_cinta × d × e_m) / Rc</code>
+            <code class="formula-eq">pb = (ar × largo_cinta × d × e) / Rc</code>
             <div class="formula-desc">
-              Resultado en <strong>kg</strong>. <strong>ar_m</strong> = ar / 1000 (m), <strong>largo_cinta</strong> editable en Ajustes (por defecto 1,90 m), <strong>Rc</strong> relación de crepado (adimensional).
+              Resultado en <strong>kg</strong>. Variables: <strong>ar</strong> ancho fieltro secundario, <strong>largo_cinta</strong> editable en Ajustes (por defecto 1,90 m), <strong>d</strong> densidad (kg/m³), <strong>e</strong> espesor, <strong>Rc</strong> relación de crepado.
             </div>
           </div>
 
           <div class="formula-item">
             <div class="formula-item-title">Nº de capas (nc)</div>
-            <code class="formula-eq">nc_exacto = (d × e_m) / (gr_kgm2 × Rc)</code>
-            <code class="formula-eq">nc = floor(nc_exacto / 2) × 2   (entre 6 y 32)</code>
+            <code class="formula-eq">nc_exacto = (d × e) / (gr × Rc)</code>
+            <code class="formula-eq">nc = floor(nc_exacto / 2) × 2   (par entre 6 y 32)</code>
             <div class="formula-desc">
-              <strong>gr_kgm2</strong> = gr / 1000 (kg/m²; empieza en 350 g/m²). El resultado es siempre un número <strong>par redondeado a la baja</strong> entre 6 y 32.
+              Variables: <strong>d</strong> densidad (kg/m³), <strong>e</strong> espesor, <strong>gr</strong> gramaje de fieltro (empieza en 350 g/m²), <strong>Rc</strong> relación de crepado. Resultado siempre <strong>par redondeado a la baja</strong> entre 6 y 32.
             </div>
           </div>
 
           <div class="formula-item">
             <div class="formula-item-title">Velocidad de recepción (Vr)</div>
-            <code class="formula-eq">Vr = T / (60 × gr_kgm2 × a_rec)</code>
+            <code class="formula-eq">Vr = T / (60 × gr × a_rec)</code>
             <div class="formula-desc">
               Resultado en <strong>m/min</strong>. <strong>a_rec</strong> ancho tapiz de recepción editable en Ajustes (por defecto 2,00 m). Si <strong>Vr &gt; 120 m/min</strong> y <strong>nc &gt; 6</strong>, se bajan <strong>2 capas</strong> al par inferior válido.
             </div>
@@ -1722,9 +1720,9 @@
 
           <div class="formula-item">
             <div class="formula-item-title">Velocidad de línea (V)</div>
-            <code class="formula-eq">V = (n × T × 69,44) / ((100 − enc) × e_m × a_total × d)</code>
+            <code class="formula-eq">V = (n × T × 69,44) / ((100 − enc) × e × a_total × d)</code>
             <div class="formula-desc">
-              Resultado en <strong>m/min</strong>. Constante <strong>69,44</strong>. Variables: <strong>n</strong> cabezas, <strong>T</strong> tirada (t/cab/día), <strong>enc</strong> % encolado (0 ≤ enc &lt; 100), <strong>e_m</strong> = e / 1000 (m), <strong>a_total</strong> = (a / 1000) × bandas (m), <strong>d</strong> densidad (kg/m³).
+              Resultado en <strong>m/min</strong>. Constante <strong>69,44</strong>. Variables: <strong>n</strong> cabezas, <strong>T</strong> tirada (t/cab/día), <strong>enc</strong> % encolado (0 ≤ enc &lt; 100), <strong>e</strong> espesor, <strong>a_total</strong> = a × bandas, <strong>d</strong> densidad (kg/m³).
             </div>
           </div>
 
@@ -1750,8 +1748,8 @@
     /* =====================================================================
        CONSTANTES Y FUNCIONES PURAS (reutilizadas en UI y verificaciones VM)
        ===================================================================== */
-    const STORAGE_KEY = 'calc_isover_v2';
-    const LEGACY_STORAGE_KEY = 'calc_isover_v1';
+    const STORAGE_KEY = 'calc_isover_v3';
+    const LEGACY_STORAGE_KEYS = ['calc_isover_v2', 'calc_isover_v1'];
     const ROCA_ORDER = ['d', 'e', 'a', 'ar', 'T', 'Rc', 'gr'];
     const TEL_ORDER = ['n', 'T_tel', 'enc', 'e', 'd', 'a', 'bandas'];
 
@@ -2022,8 +2020,14 @@
         let raw = localStorage.getItem(STORAGE_KEY);
         let migrated = false;
         if (!raw) {
-          raw = localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (raw) migrated = true;
+          for (let i = 0; i < LEGACY_STORAGE_KEYS.length; i += 1) {
+            const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEYS[i]);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              migrated = true;
+              break;
+            }
+          }
         }
         if (!raw) return;
         const parsed = JSON.parse(raw);

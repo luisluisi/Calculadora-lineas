@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'calc-lineas-isover-v2-1';
+const CACHE_NAME = 'calc-lineas-isover-v3-1';
 const ASSETS = [
   './',
   './index.html',
