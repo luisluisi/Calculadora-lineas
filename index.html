@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Calc. Isover" />
+  <title>Calculadoras Líneas Isover</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0B1220;
+      --surface: #121B2E;
+      --surface-2: #18253F;
+      --surface-3: #1F3052;
+      --border: #273A60;
+      --border-strong: #3B5587;
+      --blue-deep: #254A9A;
+      --blue: #3B98DA;
+      --teal: #54B6AE;
+      --yellow: #FFDD00;
+      --yellow-soft: rgba(255, 221, 0, 0.14);
+      --danger: #ED1443;
+      --danger-soft: rgba(237, 20, 67, 0.16);
+      --text: #F4F7FC;
+      --muted: #98A9C7;
+      --muted-2: #6D82A8;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.3;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= LOGO ================= */
+    .isover-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .isover-logo svg {
+      display: block;
+      height: 30px;
+      width: auto;
+    }
+
+    .isover-logo--lg svg {
+      height: 44px;
+    }
+
+    /* ================= HOME VIEW ================= */
+    .home-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+      gap: 20px;
+    }
+
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-hero {
+      padding: 6px 2px 2px;
+    }
+
+    .home-hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .home-hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .home-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 680px) {
+      .home-cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .home-view {
+        justify-content: center;
+        padding: 32px 24px;
+      }
+    }
+
+    .line-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .line-card:active {
+      transform: scale(0.985);
+    }
+
+    .line-card--roca {
+      border-left: 5px solid var(--yellow);
+    }
+
+    .line-card--tel {
+      border-left: 5px solid var(--teal);
+    }
+
+    .line-card:hover {
+      border-color: var(--blue);
+    }
+
+    .line-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .line-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .line-badge--roca {
+      background: var(--yellow-soft);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 221, 0, 0.38);
+    }
+
+    .line-badge--tel {
+      background: rgba(84, 182, 174, 0.16);
+      color: var(--teal);
+      border: 1px solid rgba(84, 182, 174, 0.42);
+    }
+
+    .line-arrow {
+      font-size: 1.4rem;
+      color: var(--blue);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .line-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .line-card-sub {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .line-card-meta {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--muted-2);
+      font-weight: 600;
+    }
+
+    .home-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted-2);
+      gap: 10px;
+    }
+
+    /* ================= CALCULATOR STICKY HEADER + RESULTS ================= */
+    .calc-view {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    .sticky-zone {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      padding: calc(8px + var(--safe-top)) 10px 8px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-back:active {
+      background: var(--surface-3);
+    }
+
+    .title-wrap {
+      min-width: 0;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .line-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--yellow);
+      color: #0B1220;
+      flex-shrink: 0;
+    }
+
+    .line-tag--tel {
+      background: var(--teal);
+      color: #0B1220;
+    }
+
+    .subtitle-line {
+      font-size: 0.7rem;
+      color: var(--teal);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:active {
+      background: var(--surface-3);
+    }
+
+    /* ================= RESULT CARDS ================= */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .result-card--primary {
+      border-left: 4px solid var(--yellow);
+      background: linear-gradient(160deg, rgba(255, 221, 0, 0.08) 0%, var(--surface) 65%);
+    }
+
+    .result-card--teal {
+      border-left: 4px solid var(--teal);
+      background: linear-gradient(160deg, rgba(84, 182, 174, 0.1) 0%, var(--surface) 65%);
+    }
+
+    .result-card--blue {
+      border-left: 4px solid var(--blue);
+    }
+
+    .result-card--warn {
+      border-color: var(--yellow);
+      border-left: 4px solid var(--yellow);
+      background: rgba(255, 221, 0, 0.1);
+    }
+
+    .result-card--danger {
+      border-color: var(--danger);
+      border-left: 4px solid var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .result-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .result-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .result-unit {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted-2);
+      flex-shrink: 0;
+    }
+
+    /* Larger numbers on mobile for distance reading */
+    .result-value {
+      font-family: var(--font-mono);
+      font-size: 1.92rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 2px 0;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .result-card--primary .result-value {
+      color: var(--yellow);
+    }
+
+    .result-card--tel-main .result-value {
+      font-size: 2.25rem;
+      color: var(--yellow);
+    }
+
+    .result-card--tel-sec .result-value {
+      font-size: 1.85rem;
+      color: var(--teal);
+    }
+
+    .result-card--teal .result-value {
+      color: #F4F7FC;
+    }
+
+    .result-card--warn .result-value {
+      color: var(--yellow);
+    }
+
+    .result-card--danger .result-value {
+      color: #FF6B8A;
+    }
+
+    .result-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .result-sub--ok {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .result-sub--warn {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .result-sub--danger {
+      color: #FF8AA2;
+      font-weight: 700;
+    }
+
+    .formula-strip {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .formula-strip--warn {
+      border-color: rgba(255, 221, 0, 0.55);
+      background: rgba(255, 221, 0, 0.08);
+      color: var(--yellow);
+    }
+
+    .formula-strip--danger {
+      border-color: rgba(237, 20, 67, 0.65);
+      background: var(--danger-soft);
+      color: #FF8AA2;
+    }
+
+    .formula-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ================= INPUTS AREA ================= */
+    .calc-body {
+      flex: 1;
+      padding: 12px 10px 28px;
+      transition: padding-bottom 0.2s ease;
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .field-tile {
+      position: relative;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 11px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 82px;
+      transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .field-tile--full {
+      grid-column: 1 / -1;
+    }
+
+    .field-tile--active {
+      border-color: var(--yellow);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 2px rgba(255, 221, 0, 0.2);
+    }
+
+    .field-tile--warn {
+      border-color: rgba(255, 221, 0, 0.55);
+    }
+
+    .field-tile--danger {
+      border-color: var(--danger);
+      background: rgba(237, 20, 67, 0.08);
+    }
+
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .field-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.15;
+    }
+
+    .field-sym {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(59, 152, 218, 0.18);
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .field-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Larger input numbers on mobile */
+    .field-display {
+      font-family: var(--font-mono);
+      font-size: 1.62rem;
+      font-weight: 800;
+      color: var(--text);
+      min-height: 1.2em;
+      letter-spacing: -0.02em;
+      padding: 1px 4px;
+      margin-left: -4px;
+      border-radius: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .field-display--empty {
+      color: var(--muted-2);
+      font-weight: 600;
+    }
+
+    .field-display--selected {
+      background: rgba(255, 221, 0, 0.22);
+      color: var(--yellow);
+    }
+
+    .field-phys-input {
+      display: none;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      padding: 0;
+      min-width: 0;
+    }
+
+    .field-phys-input::placeholder {
+      color: var(--muted-2);
+      font-weight: 600;
+    }
+
+    .field-unit {
+      font-size: 0.72rem;
+      color: var(--muted-2);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .field-note {
+      margin-top: 5px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .field-note--danger {
+      color: #FF8AA2;
+    }
+
+    .stepper-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-step {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-step:active {
+      background: var(--blue-deep);
+      border-color: var(--blue);
+    }
+
+    /* ================= FOOTER BAR ================= */
+    .actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 0 2px;
+    }
+
+    .meta-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .meta-hint strong {
+      color: var(--text);
+    }
+
+    .btn-clear {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(237, 20, 67, 0.55);
+      background: var(--danger-soft);
+      color: #FF8AA2;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-clear:active {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .tap-hint {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted-2);
+    }
+
+    .help-box {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .help-box strong {
+      color: var(--text);
+    }
+
+    .help-box code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+    }
+
+    /* ================= COLLAPSIBLE MOBILE KEYPAD ================= */
+    .keypad {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: #0D1628;
+      border-top: 1.5px solid var(--border-strong);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+      padding: 8px 8px calc(8px + var(--safe-bottom));
+      transform: translateY(105%);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .keypad--open {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .keypad-visor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .visor-info {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .visor-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .visor-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .btn-hide-kp {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-hide-kp:active {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .kp-key {
+      height: 50px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .kp-key:active {
+      background: var(--blue-deep);
+      border-color: var(--blue);
+      transform: scale(0.97);
+    }
+
+    .kp-key--fn {
+      background: var(--surface-3);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+    }
+
+    .kp-key--danger {
+      background: var(--danger-soft);
+      border-color: rgba(237, 20, 67, 0.45);
+      color: #FF8AA2;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+    }
+
+    .kp-key--next {
+      grid-column: span 2;
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #0B1220;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .kp-key--next:active {
+      background: #E6C700;
+    }
+
+    /* ================= MODAL AJUSTES ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 9, 18, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .setting-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+
+    .setting-row label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .setting-input,
+    .setting-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .setting-select {
+      font-family: var(--font-sans);
+    }
+
+    .setting-input:focus,
+    .setting-select:focus {
+      outline: none;
+      border-color: var(--yellow);
+    }
+
+    .setting-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .setting-check span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .setting-check input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--yellow);
+    }
+
+    .settings-error {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: #FF8AA2;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-modal {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-modal--save {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #0B1220;
+    }
+
+    
+    .btn-formulas-home {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .btn-formulas-home:hover {
+      border-color: var(--blue);
+      background: var(--surface-2);
+    }
+
+    .btn-formulas-home:active {
+      transform: scale(0.985);
+    }
+
+    .btn-formulas-sym {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(59, 152, 218, 0.2);
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .modal-card--formulas {
+      max-width: 560px;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .formulas-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .formula-section-title {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .formula-section-title--tel {
+      color: var(--teal);
+    }
+
+    .formula-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .formula-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-item-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .formula-eq {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .formula-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .formula-desc strong {
+      color: var(--text);
+    }
+
+    .btn-modal--full {
+      grid-column: 1 / -1;
+    }
+
+    /* ================= DESKTOP / FINE POINTER ================= */
+    @media (min-width: 900px) and (pointer: fine) {
+      .sticky-zone {
+        padding: 14px 18px 12px;
+      }
+      .calc-body {
+        padding: 18px 18px 36px;
+      }
+      .results-grid--roca {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .result-value {
+        font-size: 2rem;
+      }
+      .inputs-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .field-tile--full {
+        grid-column: span 1;
+      }
+      .field-display {
+        display: none;
+      }
+      .field-phys-input {
+        display: block;
+      }
+      .keypad, .tap-hint {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .result-value {
+        font-size: 1.65rem;
+      }
+      .result-card--tel-main .result-value {
+        font-size: 1.95rem;
+      }
+      .field-display {
+        font-size: 1.42rem;
+      }
+      .kp-key {
+        height: 46px;
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="home-view" aria-label="Selector de línea">
+      <header class="home-header">
+        <div class="isover-logo isover-logo--lg" aria-label="Isover Saint-Gobain">
+          <svg viewBox="0 0 180 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="isover SAINT-GOBAIN">
+            <rect x="1" y="1" width="178" height="46" rx="8" fill="#121B2E" stroke="#3B98DA" stroke-width="2" />
+            <path d="M12 16 Q50 5 90 15 T168 12" fill="none" stroke="#FFDD00" stroke-width="3.2" stroke-linecap="round" />
+            <text x="90" y="31" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="1.2">isover</text>
+            <text x="90" y="42" text-anchor="middle" fill="#98A9C7" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.6">SAINT-GOBAIN</text>
+          </svg>
+        </div>
+        <button id="btn-settings-home" class="btn-icon" type="button" title="Ajustes" aria-label="Abrir ajustes">⚙</button>
+      </header>
+
+      <div class="home-hero">
+        <h1>Calculadoras de Línea</h1>
+        <p>Selecciona la línea de producción. Funcionamiento 100% offline en planta.</p>
+      </div>
+
+      <div class="home-cards">
+        <button id="btn-open-roca" class="line-card line-card--roca" type="button">
+          <div class="line-card-top">
+            <span class="line-badge line-badge--roca">Paneles y mantas</span>
+            <span class="line-arrow" aria-hidden="true">→</span>
+          </div>
+          <h2>Línea Roca</h2>
+          <p class="line-card-sub">Capas, báscula, estufa y recepción</p>
+          <div class="line-card-meta">
+            <span>Capas pares (6–32)</span>
+            <span>Báscula (pb)</span>
+            <span>Ve · Vr ≤ 120 m/min</span>
+          </div>
+        </button>
+
+        <button id="btn-open-tel" class="line-card line-card--tel" type="button">
+          <div class="line-card-top">
+            <span class="line-badge line-badge--tel">Paneles y rollos</span>
+            <span class="line-arrow" aria-hidden="true">→</span>
+          </div>
+          <h2>Línea TEL</h2>
+          <p class="line-card-sub">Velocidad de línea y tirada total</p>
+          <div class="line-card-meta">
+            <span>Velocidad línea (V)</span>
+            <span>Tirada total (kg/h)</span>
+            <span>Multibanda</span>
+          </div>
+        </button>
+      </div>
+
+      <button id="btn-open-formulas" class="btn-formulas-home" type="button">
+        <span class="btn-formulas-sym" aria-hidden="true">ƒx</span>
+        <span>Fórmulas</span>
+      </button>
+
+      <footer class="home-footer">
+        <span>100% Offline · Sin datos externos</span>
+        <span id="home-settings-summary">Cinta 1,90 m · Tapiz 2,00 m</span>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW: LÍNEA ROCA ==================== -->
+    <section id="view-roca" class="calc-view hidden" aria-label="Calculadora Línea Roca">
+      <div class="sticky-zone" id="sticky-roca">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="btn-back" type="button" data-go-home>‹ Inicio</button>
+            <div class="title-wrap">
+              <div class="title-line">
+                <span>Línea Roca</span>
+                <span class="line-tag">Mantas</span>
+              </div>
+              <div class="subtitle-line">Offline · Mando seccional · Anchos en mm</div>
+            </div>
+          </div>
+          <button class="btn-icon" type="button" data-open-settings title="Ajustes" aria-label="Abrir ajustes">⚙</button>
+        </div>
+
+        <div class="results-grid results-grid--roca">
+          <div class="result-card result-card--primary" id="roca-card-nc">
+            <div class="result-head">
+              <span class="result-label">Capas (nc)</span>
+              <span class="result-unit">par 6–32</span>
+            </div>
+            <div class="result-value" id="roca-res-nc">—</div>
+            <div class="result-sub" id="roca-sub-nc">Introduce datos</div>
+          </div>
+
+          <div class="result-card result-card--teal" id="roca-card-pb">
+            <div class="result-head">
+              <span class="result-label">Báscula (pb)</span>
+              <span class="result-unit">kg</span>
+            </div>
+            <div class="result-value" id="roca-res-pb">—</div>
+            <div class="result-sub" id="roca-sub-pb">Cinta 1,90 m</div>
+          </div>
+
+          <div class="result-card result-card--blue" id="roca-card-ve">
+            <div class="result-head">
+              <span class="result-label">Estufa (Ve)</span>
+              <span class="result-unit">m/min</span>
+            </div>
+            <div class="result-value" id="roca-res-ve">—</div>
+            <div class="result-sub" id="roca-sub-ve">T / (60·d·e·a)</div>
+          </div>
+
+          <div class="result-card result-card--teal" id="roca-card-vr">
+            <div class="result-head">
+              <span class="result-label">Recepción (Vr)</span>
+              <span class="result-unit">m/min</span>
+            </div>
+            <div class="result-value" id="roca-res-vr">—</div>
+            <div class="result-sub" id="roca-sub-vr">Límite ≤ 120 m/min</div>
+          </div>
+        </div>
+
+        <div class="formula-strip" id="roca-formula-strip">
+          <span class="formula-dot"></span>
+          <span id="roca-formula-text">Vr = T / (60 × gr × tapiz rec.)</span>
+        </div>
+      </div>
+
+      <main class="calc-body" id="body-roca">
+        <div class="inputs-grid" id="grid-roca">
+          <div class="field-tile" data-calc="roca" data-field="d">
+            <div class="field-head">
+              <span class="field-name">Densidad</span>
+              <span class="field-sym">d</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="roca-disp-d">—</span>
+              <input class="field-phys-input" id="roca-inp-d" type="text" inputmode="decimal" placeholder="—" data-calc="roca" data-field="d" />
+              <span class="field-unit">kg/m³</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="roca" data-field="e">
+            <div class="field-head">
+              <span class="field-name">Espesor</span>
+              <span class="field-sym">e</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="roca-disp-e">—</span>
+              <input class="field-phys-input" id="roca-inp-e" type="text" inputmode="decimal" placeholder="—" data-calc="roca" data-field="e" />
+              <span class="field-unit">mm</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="roca" data-field="a">
+            <div class="field-head">
+              <span class="field-name">Ancho producto</span>
+              <span class="field-sym">a</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="roca-disp-a">—</span>
+              <input class="field-phys-input" id="roca-inp-a" type="text" inputmode="decimal" placeholder="—" data-calc="roca" data-field="a" />
+              <span class="field-unit">mm</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="roca" data-field="ar">
+            <div class="field-head">
+              <span class="field-name">Ancho fieltro sec.</span>
+              <span class="field-sym">ar</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="roca-disp-ar">—</span>
+              <input class="field-phys-input" id="roca-inp-ar" type="text" inputmode="decimal" placeholder="—" data-calc="roca" data-field="ar" />
+              <span class="field-unit">mm</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="roca" data-field="T">
+            <div class="field-head">
+              <span class="field-name">Tirada</span>
+              <span class="field-sym">T</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="roca-disp-T">—</span>
+              <input class="field-phys-input" id="roca-inp-T" type="text" inputmode="decimal" placeholder="—" data-calc="roca" data-field="T" />
+              <span class="field-unit">kg/h</span>
+            </div>
+            <div class="stepper-row">
+              <button class="btn-step" type="button" data-step-calc="roca" data-step-field="T" data-step-val="-100">−100</button>
+              <button class="btn-step" type="button" data-step-calc="roca" data-step-field="T" data-step-val="100">+100</button>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="roca" data-field="Rc" id="roca-tile-Rc">
+            <div class="field-head">
+              <span class="field-name">Relación Crepado</span>
+              <span class="field-sym">Rc</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="roca-disp-Rc">—</span>
+              <input class="field-phys-input" id="roca-inp-Rc" type="text" inputmode="decimal" placeholder="—" data-calc="roca" data-field="Rc" />
+              <span class="field-unit">adim.</span>
+            </div>
+            <div class="field-note hidden" id="roca-note-Rc">Rango habitual: 1,21–3,5</div>
+          </div>
+
+          <div class="field-tile field-tile--full" data-calc="roca" data-field="gr">
+            <div class="field-head">
+              <span class="field-name">Gramaje fieltro</span>
+              <span class="field-sym">gr</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display" id="roca-disp-gr">350</span>
+              <input class="field-phys-input" id="roca-inp-gr" type="text" inputmode="decimal" value="350" data-calc="roca" data-field="gr" />
+              <span class="field-unit">g/m²</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-bar">
+          <div class="meta-hint" id="roca-meta-hint">
+            Cinta: <strong>1,90 m</strong> · Tapiz rec.: <strong>2,00 m</strong>
+          </div>
+          <button class="btn-clear" type="button" id="btn-clear-roca">Limpiar todo</button>
+        </div>
+
+        <p class="tap-hint">Toca una casilla para abrir el teclado numérico</p>
+
+        <div class="help-box">
+          <strong>Criterio de cálculo:</strong> Capas siempre pares redondeando a la baja (<code>Math.floor(nc_exacto / 2) × 2</code>, entre 6 y 32). Si <code>Vr &gt; 120 m/min</code> y <code>nc &gt; 6</code>, baja 2 capas hasta el par inferior válido. Anchos <code>a</code> y <code>ar</code> en mm.
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW: LÍNEA TEL ==================== -->
+    <section id="view-tel" class="calc-view hidden" aria-label="Calculadora Línea TEL">
+      <div class="sticky-zone" id="sticky-tel">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="btn-back" type="button" data-go-home>‹ Inicio</button>
+            <div class="title-wrap">
+              <div class="title-line">
+                <span>Línea TEL</span>
+                <span class="line-tag line-tag--tel">Rollos</span>
+              </div>
+              <div class="subtitle-line">Offline · Paneles y rollos · Ancho en mm</div>
+            </div>
+          </div>
+          <button class="btn-icon" type="button" data-open-settings title="Ajustes" aria-label="Abrir ajustes">⚙</button>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card result-card--primary result-card--tel-main" id="tel-card-v">
+            <div class="result-head">
+              <span class="result-label">Velocidad línea (V)</span>
+              <span class="result-unit">m/min</span>
+            </div>
+            <div class="result-value" id="tel-res-v">—</div>
+            <div class="result-sub" id="tel-sub-v">Introduce datos</div>
+          </div>
+
+          <div class="result-card result-card--teal result-card--tel-sec" id="tel-card-tirada">
+            <div class="result-head">
+              <span class="result-label">Tirada total</span>
+              <span class="result-unit">kg/h</span>
+            </div>
+            <div class="result-value" id="tel-res-tirada">—</div>
+            <div class="result-sub" id="tel-sub-tirada">(n × T × 1000) / 24</div>
+          </div>
+        </div>
+
+        <div class="formula-strip" id="tel-formula-strip">
+          <span class="formula-dot"></span>
+          <span id="tel-formula-text">V = (n × T × 69,44) / ((100 − enc) × e × a_total × d)</span>
+        </div>
+      </div>
+
+      <main class="calc-body" id="body-tel">
+        <div class="inputs-grid" id="grid-tel">
+          <div class="field-tile" data-calc="tel" data-field="n">
+            <div class="field-head">
+              <span class="field-name">Nº de cabezas</span>
+              <span class="field-sym">n</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="tel-disp-n">—</span>
+              <input class="field-phys-input" id="tel-inp-n" type="text" inputmode="decimal" placeholder="—" data-calc="tel" data-field="n" />
+              <span class="field-unit">cab.</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="tel" data-field="T_tel">
+            <div class="field-head">
+              <span class="field-name">Tirada</span>
+              <span class="field-sym">T</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="tel-disp-T_tel">—</span>
+              <input class="field-phys-input" id="tel-inp-T_tel" type="text" inputmode="decimal" placeholder="—" data-calc="tel" data-field="T_tel" />
+              <span class="field-unit">t/cab/d</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="tel" data-field="enc" id="tel-tile-enc">
+            <div class="field-head">
+              <span class="field-name">% Encolado</span>
+              <span class="field-sym">enc</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="tel-disp-enc">—</span>
+              <input class="field-phys-input" id="tel-inp-enc" type="text" inputmode="decimal" placeholder="—" data-calc="tel" data-field="enc" />
+              <span class="field-unit">%</span>
+            </div>
+            <div class="field-note field-note--danger hidden" id="tel-note-enc">Debe estar entre 0 y 99,9%</div>
+          </div>
+
+          <div class="field-tile" data-calc="tel" data-field="e">
+            <div class="field-head">
+              <span class="field-name">Espesor</span>
+              <span class="field-sym">e</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="tel-disp-e">—</span>
+              <input class="field-phys-input" id="tel-inp-e" type="text" inputmode="decimal" placeholder="—" data-calc="tel" data-field="e" />
+              <span class="field-unit">mm</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="tel" data-field="d">
+            <div class="field-head">
+              <span class="field-name">Densidad</span>
+              <span class="field-sym">d</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="tel-disp-d">—</span>
+              <input class="field-phys-input" id="tel-inp-d" type="text" inputmode="decimal" placeholder="—" data-calc="tel" data-field="d" />
+              <span class="field-unit">kg/m³</span>
+            </div>
+          </div>
+
+          <div class="field-tile" data-calc="tel" data-field="a">
+            <div class="field-head">
+              <span class="field-name">Ancho producto</span>
+              <span class="field-sym">a</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display field-display--empty" id="tel-disp-a">—</span>
+              <input class="field-phys-input" id="tel-inp-a" type="text" inputmode="decimal" placeholder="—" data-calc="tel" data-field="a" />
+              <span class="field-unit">mm</span>
+            </div>
+          </div>
+
+          <div class="field-tile field-tile--full" data-calc="tel" data-field="bandas">
+            <div class="field-head">
+              <span class="field-name">Nº de bandas</span>
+              <span class="field-sym">b</span>
+            </div>
+            <div class="field-val-row">
+              <span class="field-display" id="tel-disp-bandas">1</span>
+              <input class="field-phys-input" id="tel-inp-bandas" type="text" inputmode="numeric" value="1" data-calc="tel" data-field="bandas" />
+              <span class="field-unit" id="tel-unit-bandas">banda</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-bar">
+          <div class="meta-hint" id="tel-meta-hint">
+            Ancho total: <strong>—</strong>
+          </div>
+          <button class="btn-clear" type="button" id="btn-clear-tel">Limpiar todo</button>
+        </div>
+
+        <p class="tap-hint">Toca una casilla para abrir el teclado numérico</p>
+
+        <div class="help-box">
+          <strong>Criterio de cálculo:</strong> <code>V = (n × T × 69,44) / ((100 − enc) × e_m × a_total × d)</code> con <code>a_total = (a / 1000) × bandas</code> y <code>e_m = e / 1000</code>. Tirada total: <code>(n × T × 1000) / 24</code> kg/h.
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- ==================== COLLAPSIBLE MOBILE KEYPAD ==================== -->
+  <div id="mobile-keypad" class="keypad" aria-label="Teclado numérico">
+    <div class="keypad-visor">
+      <div class="visor-info">
+        <span class="visor-label" id="visor-label">—</span>
+        <span class="visor-val" id="visor-val">—</span>
+      </div>
+      <button class="btn-hide-kp" type="button" id="btn-hide-kp">Ocultar ▾</button>
+    </div>
+    <div class="keypad-grid">
+      <button class="kp-key" type="button" data-kp="7">7</button>
+      <button class="kp-key" type="button" data-kp="8">8</button>
+      <button class="kp-key" type="button" data-kp="9">9</button>
+      <button class="kp-key kp-key--fn" type="button" data-kp="back" aria-label="Borrar dígito">⌫</button>
+
+      <button class="kp-key" type="button" data-kp="4">4</button>
+      <button class="kp-key" type="button" data-kp="5">5</button>
+      <button class="kp-key" type="button" data-kp="6">6</button>
+      <button class="kp-key kp-key--danger" type="button" data-kp="clear">C</button>
+
+      <button class="kp-key" type="button" data-kp="1">1</button>
+      <button class="kp-key" type="button" data-kp="2">2</button>
+      <button class="kp-key" type="button" data-kp="3">3</button>
+      <button class="kp-key" type="button" data-kp=",">,</button>
+
+      <button class="kp-key" type="button" data-kp="0">0</button>
+      <button class="kp-key" type="button" data-kp="00">00</button>
+      <button class="kp-key kp-key--next" type="button" data-kp="next">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL AJUSTES ==================== -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settings-title">Ajustes</h2>
+        <button class="btn-icon" type="button" id="btn-close-settings" aria-label="Cerrar ajustes">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <label for="set-cinta">Largo cinta pesada (m)</label>
+        <input class="setting-input" id="set-cinta" type="text" inputmode="decimal" autocomplete="off" />
+      </div>
+
+      <div class="setting-row">
+        <label for="set-arec">Ancho tapiz recepción (m)</label>
+        <input class="setting-input" id="set-arec" type="text" inputmode="decimal" autocomplete="off" />
+      </div>
+
+      <div class="setting-row">
+        <label for="set-autohide">Auto-ocultar teclado</label>
+        <select class="setting-select" id="set-autohide">
+          <option value="3">3 s</option>
+          <option value="5">5 s</option>
+          <option value="8">8 s</option>
+          <option value="0">Nunca</option>
+        </select>
+      </div>
+
+      <label class="setting-check" for="set-haptic">
+        <span>Vibración táctil</span>
+        <input id="set-haptic" type="checkbox" />
+      </label>
+
+      <div id="settings-error" class="settings-error hidden"></div>
+
+      <div class="modal-actions">
+        <button class="btn-modal" type="button" id="btn-cancel-settings">Cancelar</button>
+        <button class="btn-modal btn-modal--save" type="button" id="btn-save-settings">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL FÓRMULAS ==================== -->
+  <div id="formulas-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formulas-title">
+    <div class="modal-card modal-card--formulas">
+      <div class="modal-head">
+        <h2 id="formulas-title">Fórmulas</h2>
+        <button class="btn-icon" type="button" id="btn-close-formulas" aria-label="Cerrar fórmulas">✕</button>
+      </div>
+
+      <div class="formulas-scroll">
+        <div>
+          <h3 class="formula-section-title">Línea Roca</h3>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Velocidad de estufa (Ve)</div>
+            <code class="formula-eq">Ve = T / (60 × d × e_m × a_m)</code>
+            <div class="formula-desc">
+              Resultado en <strong>m/min</strong>. Variables: <strong>T</strong> tirada (kg/h), <strong>d</strong> densidad (kg/m³), <strong>e_m</strong> = e / 1000 (m), <strong>a_m</strong> = a / 1000 (m).
+            </div>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Peso de báscula (pb)</div>
+            <code class="formula-eq">pb = (ar_m × largo_cinta × d × e_m) / Rc</code>
+            <div class="formula-desc">
+              Resultado en <strong>kg</strong>. <strong>ar_m</strong> = ar / 1000 (m), <strong>largo_cinta</strong> editable en Ajustes (por defecto 1,90 m), <strong>Rc</strong> relación de crepado (adimensional).
+            </div>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Nº de capas (nc)</div>
+            <code class="formula-eq">nc_exacto = (d × e_m) / (gr_kgm2 × Rc)</code>
+            <code class="formula-eq">nc = floor(nc_exacto / 2) × 2   (entre 6 y 32)</code>
+            <div class="formula-desc">
+              <strong>gr_kgm2</strong> = gr / 1000 (kg/m²; empieza en 350 g/m²). El resultado es siempre un número <strong>par redondeado a la baja</strong> entre 6 y 32.
+            </div>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Velocidad de recepción (Vr)</div>
+            <code class="formula-eq">Vr = T / (60 × gr_kgm2 × a_rec)</code>
+            <div class="formula-desc">
+              Resultado en <strong>m/min</strong>. <strong>a_rec</strong> ancho tapiz de recepción editable en Ajustes (por defecto 2,00 m). Si <strong>Vr &gt; 120 m/min</strong> y <strong>nc &gt; 6</strong>, se bajan <strong>2 capas</strong> al par inferior válido.
+            </div>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Relación de crepado (Rc)</div>
+            <code class="formula-eq">Rango habitual: 1,21 – 3,5</code>
+            <div class="formula-desc">
+              Permite introducir cualquier valor positivo; si queda fuera de <strong>1,21–3,5</strong>, se muestra un aviso discreto.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="formula-section-title formula-section-title--tel">Línea TEL</h3>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Velocidad de línea (V)</div>
+            <code class="formula-eq">V = (n × T × 69,44) / ((100 − enc) × e_m × a_total × d)</code>
+            <div class="formula-desc">
+              Resultado en <strong>m/min</strong>. Constante <strong>69,44</strong>. Variables: <strong>n</strong> cabezas, <strong>T</strong> tirada (t/cab/día), <strong>enc</strong> % encolado (0 ≤ enc &lt; 100), <strong>e_m</strong> = e / 1000 (m), <strong>a_total</strong> = (a / 1000) × bandas (m), <strong>d</strong> densidad (kg/m³).
+            </div>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title">Tirada total</div>
+            <code class="formula-eq">Tirada total = (n × T × 1000) / 24</code>
+            <div class="formula-desc">
+              Resultado en <strong>kg/h</strong> a partir de <strong>n</strong> cabezas y <strong>T</strong> toneladas por cabeza y día.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-modal btn-modal--save btn-modal--full" type="button" id="btn-ok-formulas">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       CONSTANTES Y FUNCIONES PURAS (reutilizadas en UI y verificaciones VM)
+       ===================================================================== */
+    const STORAGE_KEY = 'calc_isover_v2';
+    const LEGACY_STORAGE_KEY = 'calc_isover_v1';
+    const ROCA_ORDER = ['d', 'e', 'a', 'ar', 'T', 'Rc', 'gr'];
+    const TEL_ORDER = ['n', 'T_tel', 'enc', 'e', 'd', 'a', 'bandas'];
+
+    const DEFAULT_SETTINGS = {
+      largo_cinta: 1.9,
+      a_rec: 2.0,
+      auto_hide_s: 5,
+      haptic: true
+    };
+
+    const DEFAULT_ROCA_INPUTS = {
+      d: '',
+      e: '',
+      a: '',
+      ar: '',
+      T: '',
+      Rc: '',
+      gr: '350'
+    };
+
+    const DEFAULT_TEL_INPUTS = {
+      n: '',
+      T_tel: '',
+      enc: '',
+      e: '',
+      d: '',
+      a: '',
+      bandas: '1'
+    };
+
+    const FIELD_META = {
+      roca: {
+        d: { label: 'Densidad (d)', unit: 'kg/m³', integer: false },
+        e: { label: 'Espesor (e)', unit: 'mm', integer: false },
+        a: { label: 'Ancho prod. (a)', unit: 'mm', integer: false },
+        ar: { label: 'Ancho fieltro (ar)', unit: 'mm', integer: false },
+        T: { label: 'Tirada (T)', unit: 'kg/h', integer: false },
+        Rc: { label: 'Relación Crepado (Rc)', unit: 'adim.', integer: false },
+        gr: { label: 'Gramaje (gr)', unit: 'g/m²', integer: false }
+      },
+      tel: {
+        n: { label: 'Nº cabezas (n)', unit: 'cab.', integer: false },
+        T_tel: { label: 'Tirada (T)', unit: 't/cab/d', integer: false },
+        enc: { label: '% Encolado (enc)', unit: '%', integer: false },
+        e: { label: 'Espesor (e)', unit: 'mm', integer: false },
+        d: { label: 'Densidad (d)', unit: 'kg/m³', integer: false },
+        a: { label: 'Ancho prod. (a)', unit: 'mm', integer: false },
+        bandas: { label: 'Nº bandas', unit: '', integer: true }
+      }
+    };
+
+    function parseDecimal(raw) {
+      if (raw === null || raw === undefined) return NaN;
+      const s = String(raw).trim().replace(/\s+/g, '').replace(',', '.');
+      if (s === '' || s === '.' || s === '-') return NaN;
+      const n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+
+    function formatEs(val, decimals = 2) {
+      if (!Number.isFinite(val)) return '—';
+      return val.toFixed(decimals).replace('.', ',');
+    }
+
+    function formatInputNumber(val, maxDec = 2) {
+      if (!Number.isFinite(val)) return '';
+      const rounded = Number(val.toFixed(maxDec));
+      return String(rounded).replace('.', ',');
+    }
+
+    function calcularLineaRoca(inputs, settings) {
+      const cfg = Object.assign({}, DEFAULT_SETTINGS, settings || {});
+      const d = parseDecimal(inputs.d);
+      const e_mm = parseDecimal(inputs.e);
+      const a_mm = parseDecimal(inputs.a);
+      const ar_mm = parseDecimal(inputs.ar);
+      const T = parseDecimal(inputs.T);
+      const Rc = parseDecimal(inputs.Rc);
+      const gr = parseDecimal(inputs.gr);
+      const largo_cinta = Number(cfg.largo_cinta);
+      const a_rec = Number(cfg.a_rec);
+
+      const e_m = Number.isFinite(e_mm) ? e_mm / 1000 : NaN;
+      const a_m = Number.isFinite(a_mm) ? a_mm / 1000 : NaN;
+      const ar_m = Number.isFinite(ar_mm) ? ar_mm / 1000 : NaN;
+      const gr_kgm2 = Number.isFinite(gr) ? gr / 1000 : NaN;
+
+      const Ve = (T > 0 && d > 0 && e_m > 0 && a_m > 0)
+        ? T / (60 * d * e_m * a_m)
+        : null;
+
+      const pb = (ar_m > 0 && largo_cinta > 0 && d > 0 && e_m > 0 && Rc > 0)
+        ? (ar_m * largo_cinta * d * e_m) / Rc
+        : null;
+
+      const Vr = (T > 0 && gr_kgm2 > 0 && a_rec > 0)
+        ? T / (60 * gr_kgm2 * a_rec)
+        : null;
+
+      let nc_exacto = null;
+      let nc_base = null;
+      let nc = null;
+      let capped_vr = false;
+      let vr_over_limit = Vr !== null && Vr > 120;
+
+      if (d > 0 && e_m > 0 && gr_kgm2 > 0 && Rc > 0) {
+        nc_exacto = (d * e_m) / (gr_kgm2 * Rc);
+        let evenFloor = Math.floor(nc_exacto / 2) * 2;
+        if (evenFloor < 6) evenFloor = 6;
+        if (evenFloor > 32) evenFloor = 32;
+        nc_base = evenFloor;
+        nc = evenFloor;
+
+        if (vr_over_limit && nc > 6) {
+          nc = nc - 2;
+          if (nc < 6) nc = 6;
+          capped_vr = true;
+        }
+      }
+
+      const rc_out_of_range = Number.isFinite(Rc) && (Rc < 1.21 || Rc > 3.5);
+
+      return {
+        Ve,
+        pb,
+        Vr,
+        nc_exacto,
+        nc_base,
+        nc,
+        capped_vr,
+        vr_over_limit,
+        rc_out_of_range,
+        e_m,
+        a_m,
+        ar_m,
+        gr_kgm2,
+        T: Number.isFinite(T) ? T : null,
+        Rc: Number.isFinite(Rc) ? Rc : null,
+        largo_cinta,
+        a_rec
+      };
+    }
+
+    function calcularLineaTel(inputs) {
+      const n = parseDecimal(inputs.n);
+      const T_tel = parseDecimal(inputs.T_tel);
+      const enc = parseDecimal(inputs.enc);
+      const e_mm = parseDecimal(inputs.e);
+      const d = parseDecimal(inputs.d);
+      const a_mm = parseDecimal(inputs.a);
+      const bandasRaw = parseDecimal(inputs.bandas);
+      const bandas = Number.isFinite(bandasRaw) && bandasRaw >= 1
+        ? Math.floor(bandasRaw)
+        : NaN;
+
+      const e_m = Number.isFinite(e_mm) ? e_mm / 1000 : NaN;
+      const a_m = Number.isFinite(a_mm) ? a_mm / 1000 : NaN;
+      const a_total_m = (a_m > 0 && bandas >= 1) ? a_m * bandas : null;
+
+      const enc_invalid = Number.isFinite(enc) && (enc < 0 || enc >= 100);
+
+      const tirada_total = (n > 0 && T_tel > 0)
+        ? (n * T_tel * 1000) / 24
+        : null;
+
+      let V = null;
+      if (n > 0 && T_tel > 0 && Number.isFinite(enc) && !enc_invalid && e_m > 0 && a_total_m > 0 && d > 0) {
+        V = (n * T_tel * 69.44) / ((100 - enc) * e_m * a_total_m * d);
+      }
+
+      return {
+        V,
+        tirada_total,
+        a_total_m,
+        e_m,
+        a_m,
+        bandas: Number.isFinite(bandas) ? bandas : null,
+        enc: Number.isFinite(enc) ? enc : null,
+        enc_invalid,
+        n: Number.isFinite(n) ? n : null,
+        T_tel: Number.isFinite(T_tel) ? T_tel : null,
+        d: Number.isFinite(d) ? d : null
+      };
+    }
+
+    function applyFieldStep(currentRaw, delta, min = 0, maxDec = 2) {
+      const cur = parseDecimal(currentRaw);
+      const base = Number.isFinite(cur) ? cur : 0;
+      const next = Math.max(min, Number((base + delta).toFixed(maxDec)));
+      return formatInputNumber(next, maxDec);
+    }
+
+    function simulateKeypadPress(currentRaw, key, replaceOnNextInput, options = {}) {
+      let val = currentRaw === null || currentRaw === undefined ? '' : String(currentRaw);
+      let replace = Boolean(replaceOnNextInput);
+      const integerOnly = Boolean(options.integer);
+
+      if (key === 'clear') {
+        return { value: '', replaceOnNextInput: false };
+      }
+
+      if (key === 'back') {
+        if (replace) {
+          return { value: '', replaceOnNextInput: false };
+        }
+        return { value: val.slice(0, -1), replaceOnNextInput: false };
+      }
+
+      if (key === ',' || key === '.') {
+        if (integerOnly) return { value: val, replaceOnNextInput: replace };
+        if (replace || val === '') {
+          return { value: '0,', replaceOnNextInput: false };
+        }
+        if (val.includes(',') || val.includes('.')) {
+          return { value: val, replaceOnNextInput: false };
+        }
+        return { value: val + ',', replaceOnNextInput: false };
+      }
+
+      if (/^[0-9]+$/.test(key)) {
+        if (replace) {
+          if (key === '00') return { value: '0', replaceOnNextInput: false };
+          return { value: key, replaceOnNextInput: false };
+        }
+        if (val === '0' && key === '0') return { value: '0', replaceOnNextInput: false };
+        if (val === '0' && key === '00') return { value: '0', replaceOnNextInput: false };
+        if (val === '0') return { value: key, replaceOnNextInput: false };
+        return { value: val + key, replaceOnNextInput: false };
+      }
+
+      return { value: val, replaceOnNextInput: replace };
+    }
+
+    function computeTargetScrollY(params) {
+      const {
+        tileTopViewport,
+        tileHeight,
+        stickyBottomViewport,
+        viewportHeight,
+        keypadHeight,
+        currentScrollY
+      } = params;
+      const freeTop = stickyBottomViewport + 8;
+      const freeBottom = viewportHeight - keypadHeight - 8;
+      const freeCenter = (freeTop + freeBottom) / 2;
+      const tileCenter = tileTopViewport + tileHeight / 2;
+      const delta = tileCenter - freeCenter;
+      return Math.max(0, Math.round(currentScrollY + delta));
+    }
+
+    /* =====================================================================
+       ESTADO DE LA APLICACIÓN
+       ===================================================================== */
+    const state = {
+      view: 'home',
+      settings: Object.assign({}, DEFAULT_SETTINGS),
+      roca: Object.assign({}, DEFAULT_ROCA_INPUTS),
+      tel: Object.assign({}, DEFAULT_TEL_INPUTS),
+      activeCalc: null,
+      activeField: null,
+      replaceOnNextInput: false,
+      keypadOpen: false,
+      autoHideTimer: null
+    };
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        let migrated = false;
+        if (!raw) {
+          raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (raw) migrated = true;
+        }
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.settings && typeof parsed.settings === 'object') {
+            state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
+          }
+          if (parsed.roca && typeof parsed.roca === 'object') {
+            state.roca = Object.assign({}, DEFAULT_ROCA_INPUTS, parsed.roca);
+          }
+          if (parsed.tel && typeof parsed.tel === 'object') {
+            state.tel = Object.assign({}, DEFAULT_TEL_INPUTS, parsed.tel);
+          }
+          if (migrated) saveState();
+        }
+      } catch (_err) {
+        // Omitir errores de almacenamiento
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings: state.settings,
+          roca: state.roca,
+          tel: state.tel
+        }));
+      } catch (_err) {
+        // Omitir si localStorage no está disponible
+      }
+    }
+
+    function isDesktopFine() {
+      return window.matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+    }
+
+    function vibrate(ms = 12) {
+      if (state.settings.haptic && navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (_e) {}
+      }
+    }
+
+    /* =====================================================================
+       NAVEGACIÓN DE VISTAS
+       ===================================================================== */
+    function setView(viewName) {
+      hideKeypad();
+      state.view = viewName;
+      document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('view-roca').classList.toggle('hidden', viewName !== 'roca');
+      document.getElementById('view-tel').classList.toggle('hidden', viewName !== 'tel');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      renderAll();
+    }
+
+    /* =====================================================================
+       RENDERIZADO
+       ===================================================================== */
+    function renderHomeSummary() {
+      const el = document.getElementById('home-settings-summary');
+      if (!el) return;
+      el.textContent = `Cinta ${formatEs(state.settings.largo_cinta, 2)} m · Tapiz ${formatEs(state.settings.a_rec, 2)} m`;
+    }
+
+    function renderFieldDisplays(calc) {
+      const order = calc === 'roca' ? ROCA_ORDER : TEL_ORDER;
+      const store = state[calc];
+      order.forEach((field) => {
+        const val = store[field] !== undefined ? String(store[field]) : '';
+        const disp = document.getElementById(`${calc}-disp-${field}`);
+        const inp = document.getElementById(`${calc}-inp-${field}`);
+        const tile = document.querySelector(`.field-tile[data-calc="${calc}"][data-field="${field}"]`);
+        const isActive = state.activeCalc === calc && state.activeField === field && state.keypadOpen;
+
+        if (disp) {
+          disp.textContent = val === '' ? '—' : val;
+          disp.classList.toggle('field-display--empty', val === '');
+          disp.classList.toggle('field-display--selected', isActive && state.replaceOnNextInput && val !== '');
+        }
+        if (inp && document.activeElement !== inp) {
+          inp.value = val;
+        }
+        if (tile) {
+          tile.classList.toggle('field-tile--active', isActive);
+        }
+      });
+    }
+
+    function renderRoca() {
+      renderFieldDisplays('roca');
+      const res = calcularLineaRoca(state.roca, state.settings);
+
+      const elNc = document.getElementById('roca-res-nc');
+      const subNc = document.getElementById('roca-sub-nc');
+      const cardNc = document.getElementById('roca-card-nc');
+
+      const elPb = document.getElementById('roca-res-pb');
+      const subPb = document.getElementById('roca-sub-pb');
+
+      const elVe = document.getElementById('roca-res-ve');
+      const subVe = document.getElementById('roca-sub-ve');
+
+      const elVr = document.getElementById('roca-res-vr');
+      const subVr = document.getElementById('roca-sub-vr');
+      const cardVr = document.getElementById('roca-card-vr');
+
+      const strip = document.getElementById('roca-formula-strip');
+      const stripText = document.getElementById('roca-formula-text');
+
+      if (res.nc !== null) {
+        elNc.textContent = String(res.nc);
+        if (res.capped_vr) {
+          subNc.textContent = `${res.nc_base} → ${res.nc} (Vr > 120, Ex. ${formatEs(res.nc_exacto, 2)})`;
+          subNc.className = 'result-sub result-sub--warn';
+          cardNc.classList.add('result-card--warn');
+        } else {
+          subNc.textContent = `Exacto: ${formatEs(res.nc_exacto, 2)} · par inf.`;
+          subNc.className = 'result-sub result-sub--ok';
+          cardNc.classList.remove('result-card--warn');
+        }
+      } else {
+        elNc.textContent = '—';
+        subNc.textContent = 'Introduce d, e, Rc y gr';
+        subNc.className = 'result-sub';
+        cardNc.classList.remove('result-card--warn');
+      }
+
+      if (res.pb !== null) {
+        elPb.textContent = formatEs(res.pb, 2);
+        subPb.textContent = `Cinta ${formatEs(res.largo_cinta, 2)} m · Rc ${formatEs(res.Rc, 2)}`;
+      } else {
+        elPb.textContent = '—';
+        subPb.textContent = `Cinta ${formatEs(res.largo_cinta, 2)} m`;
+      }
+
+      if (res.Ve !== null) {
+        elVe.textContent = formatEs(res.Ve, 2);
+        subVe.textContent = `T ${formatEs(res.T, 0)} / (60·d·e·a)`;
+      } else {
+        elVe.textContent = '—';
+        subVe.textContent = 'T / (60·d·e·a)';
+      }
+
+      cardVr.classList.remove('result-card--danger', 'result-card--warn');
+      strip.classList.remove('formula-strip--danger', 'formula-strip--warn');
+
+      if (res.Vr !== null) {
+        elVr.textContent = formatEs(res.Vr, 2);
+        const formulaBase = `Vr = ${formatEs(res.T, 0)} / (60 × ${formatEs(res.gr_kgm2, 2)} × ${formatEs(res.a_rec, 2)}) = ${formatEs(res.Vr, 2)} m/min`;
+        if (res.vr_over_limit) {
+          cardVr.classList.add('result-card--danger');
+          strip.classList.add('formula-strip--danger');
+          subVr.textContent = res.capped_vr
+            ? `> 120: nc ${res.nc_base} → ${res.nc}`
+            : 'Supera límite 120 m/min';
+          subVr.className = 'result-sub result-sub--danger';
+          stripText.textContent = res.capped_vr
+            ? `${formulaBase} · nc ${res.nc_base} → ${res.nc}`
+            : `${formulaBase} · ¡Límite 120!`;
+        } else {
+          subVr.textContent = 'OK (≤ 120 m/min)';
+          subVr.className = 'result-sub result-sub--ok';
+          stripText.textContent = formulaBase;
+        }
+      } else {
+        elVr.textContent = '—';
+        subVr.textContent = 'Límite ≤ 120 m/min';
+        subVr.className = 'result-sub';
+        stripText.textContent = `Vr = T / (60 × gr × ${formatEs(res.a_rec, 2)})`;
+      }
+
+      const tileRc = document.getElementById('roca-tile-Rc');
+      const noteRc = document.getElementById('roca-note-Rc');
+      if (tileRc && noteRc) {
+        tileRc.classList.toggle('field-tile--warn', res.rc_out_of_range);
+        noteRc.classList.toggle('hidden', !res.rc_out_of_range);
+      }
+
+      const metaHint = document.getElementById('roca-meta-hint');
+      if (metaHint) {
+        metaHint.innerHTML = `Cinta: <strong>${formatEs(res.largo_cinta, 2)} m</strong> · Tapiz rec.: <strong>${formatEs(res.a_rec, 2)} m</strong>`;
+      }
+    }
+
+    function renderTel() {
+      renderFieldDisplays('tel');
+      const res = calcularLineaTel(state.tel);
+
+      const elV = document.getElementById('tel-res-v');
+      const subV = document.getElementById('tel-sub-v');
+      const cardV = document.getElementById('tel-card-v');
+
+      const elT = document.getElementById('tel-res-tirada');
+      const subT = document.getElementById('tel-sub-tirada');
+
+      const strip = document.getElementById('tel-formula-strip');
+      const stripText = document.getElementById('tel-formula-text');
+
+      const tileEnc = document.getElementById('tel-tile-enc');
+      const noteEnc = document.getElementById('tel-note-enc');
+      tileEnc.classList.toggle('field-tile--danger', res.enc_invalid);
+      noteEnc.classList.toggle('hidden', !res.enc_invalid);
+
+      cardV.classList.remove('result-card--danger');
+      strip.classList.remove('formula-strip--danger');
+
+      if (res.enc_invalid) {
+        elV.textContent = '—';
+        subV.textContent = '% encolado inválido';
+        subV.className = 'result-sub result-sub--danger';
+        cardV.classList.add('result-card--danger');
+        strip.classList.add('formula-strip--danger');
+        stripText.textContent = 'Ajusta % encolado (0 ≤ enc < 100)';
+      } else if (res.V !== null) {
+        elV.textContent = formatEs(res.V, 2);
+        subV.textContent = `a_total ${formatEs(res.a_total_m, 2)} m · e ${formatEs(res.e_m, 3)} m`;
+        subV.className = 'result-sub result-sub--ok';
+        stripText.textContent = `a_total = ${formatEs(res.a_m, 2)} × ${res.bandas} = ${formatEs(res.a_total_m, 2)} m · (100 − ${formatEs(res.enc, 1)})%`;
+      } else {
+        elV.textContent = '—';
+        subV.textContent = 'Introduce datos';
+        subV.className = 'result-sub';
+        stripText.textContent = res.a_total_m !== null
+          ? `a_total = ${formatEs(res.a_total_m, 2)} m · V = (n·T·69,44)/((100−enc)·e·a_total·d)`
+          : 'V = (n × T × 69,44) / ((100 − enc) × e × a_total × d)';
+      }
+
+      if (res.tirada_total !== null) {
+        elT.textContent = formatEs(res.tirada_total, 2);
+        subT.textContent = `${formatEs(res.n, 0)} cab × ${formatEs(res.T_tel, 2)} t/d`;
+      } else {
+        elT.textContent = '—';
+        subT.textContent = '(n × T × 1000) / 24';
+      }
+
+      const unitBandas = document.getElementById('tel-unit-bandas');
+      if (unitBandas) {
+        unitBandas.textContent = res.bandas === 1 ? 'banda' : 'bandas';
+      }
+
+      const metaHint = document.getElementById('tel-meta-hint');
+      if (metaHint) {
+        metaHint.innerHTML = res.a_total_m !== null
+          ? `Ancho total: <strong>${formatEs(res.a_total_m, 2)} m</strong> (${res.bandas} ${res.bandas === 1 ? 'banda' : 'bandas'})`
+          : 'Ancho total: <strong>—</strong>';
+      }
+    }
+
+    function updateKeypadVisor() {
+      const lbl = document.getElementById('visor-label');
+      const val = document.getElementById('visor-val');
+      if (!state.activeCalc || !state.activeField) {
+        lbl.textContent = '—';
+        val.textContent = '—';
+        return;
+      }
+      const meta = FIELD_META[state.activeCalc][state.activeField];
+      const raw = state[state.activeCalc][state.activeField];
+      lbl.textContent = meta.label;
+      val.textContent = (raw === '' ? '—' : raw) + (meta.unit ? ` ${meta.unit}` : '');
+    }
+
+    function renderAll() {
+      renderHomeSummary();
+      renderRoca();
+      renderTel();
+      updateKeypadVisor();
+    }
+
+    /* =====================================================================
+       TECLADO INTELIGENTE Y SCROLL CENTRADO
+       ===================================================================== */
+    function resetAutoHideTimer() {
+      if (state.autoHideTimer) {
+        clearTimeout(state.autoHideTimer);
+        state.autoHideTimer = null;
+      }
+      const secs = Number(state.settings.auto_hide_s);
+      if (state.keypadOpen && secs > 0) {
+        state.autoHideTimer = setTimeout(() => {
+          hideKeypad();
+        }, secs * 1000);
+      }
+    }
+
+    function updateBodyPaddingForKeypad() {
+      const kp = document.getElementById('mobile-keypad');
+      const bodyId = state.view === 'roca' ? 'body-roca' : (state.view === 'tel' ? 'body-tel' : null);
+      ['body-roca', 'body-tel'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === bodyId && state.keypadOpen && !isDesktopFine()) {
+          const h = kp.getBoundingClientRect().height || 260;
+          el.style.paddingBottom = `${Math.ceil(h + 28)}px`;
+        } else {
+          el.style.paddingBottom = '';
+        }
+      });
+    }
+
+    function scrollTileIntoView(calc, field) {
+      if (isDesktopFine()) return;
+      const tile = document.querySelector(`.field-tile[data-calc="${calc}"][data-field="${field}"]`);
+      const sticky = document.getElementById(`sticky-${calc}`);
+      const kp = document.getElementById('mobile-keypad');
+      if (!tile || !sticky || !kp) return;
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const tileRect = tile.getBoundingClientRect();
+          const stickyRect = sticky.getBoundingClientRect();
+          const kpHeight = kp.getBoundingClientRect().height || 260;
+          const targetY = computeTargetScrollY({
+            tileTopViewport: tileRect.top,
+            tileHeight: tileRect.height,
+            stickyBottomViewport: stickyRect.bottom,
+            viewportHeight: window.innerHeight,
+            keypadHeight: kpHeight,
+            currentScrollY: window.scrollY
+          });
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }, 60);
+      });
+    }
+
+    function activateField(calc, field) {
+      if (isDesktopFine()) {
+        const inp = document.getElementById(`${calc}-inp-${field}`);
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+        return;
+      }
+
+      state.activeCalc = calc;
+      state.activeField = field;
+      state.replaceOnNextInput = true;
+      state.keypadOpen = true;
+
+      const kp = document.getElementById('mobile-keypad');
+      kp.classList.add('keypad--open');
+      updateBodyPaddingForKeypad();
+      renderAll();
+      scrollTileIntoView(calc, field);
+      resetAutoHideTimer();
+    }
+
+    function hideKeypad() {
+      if (state.autoHideTimer) {
+        clearTimeout(state.autoHideTimer);
+        state.autoHideTimer = null;
+      }
+      state.keypadOpen = false;
+      state.replaceOnNextInput = false;
+      document.getElementById('mobile-keypad').classList.remove('keypad--open');
+      updateBodyPaddingForKeypad();
+      renderAll();
+    }
+
+    function handleKeypadPress(key) {
+      if (!state.activeCalc || !state.activeField) return;
+      vibrate(10);
+      const calc = state.activeCalc;
+      const field = state.activeField;
+      const order = calc === 'roca' ? ROCA_ORDER : TEL_ORDER;
+
+      if (key === 'next') {
+        const idx = order.indexOf(field);
+        const nextField = order[(idx + 1) % order.length];
+        activateField(calc, nextField);
+        return;
+      }
+
+      const meta = FIELD_META[calc][field];
+      const next = simulateKeypadPress(
+        state[calc][field],
+        key,
+        state.replaceOnNextInput,
+        { integer: meta.integer }
+      );
+      state[calc][field] = next.value;
+      state.replaceOnNextInput = next.replaceOnNextInput;
+      saveState();
+      renderAll();
+      resetAutoHideTimer();
+    }
+
+    /* =====================================================================
+       MODAL DE AJUSTES (Sin Gramaje · Editable libremente antes de Guardar)
+       ===================================================================== */
+    function openSettingsModal() {
+      document.getElementById('set-cinta').value = formatInputNumber(state.settings.largo_cinta, 2);
+      document.getElementById('set-arec').value = formatInputNumber(state.settings.a_rec, 2);
+      document.getElementById('set-autohide').value = String(state.settings.auto_hide_s);
+      document.getElementById('set-haptic').checked = Boolean(state.settings.haptic);
+      const err = document.getElementById('settings-error');
+      err.classList.add('hidden');
+      err.textContent = '';
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveSettingsFromModal() {
+      const cintaRaw = document.getElementById('set-cinta').value;
+      const arecRaw = document.getElementById('set-arec').value;
+      const autoHide = Number(document.getElementById('set-autohide').value);
+      const haptic = document.getElementById('set-haptic').checked;
+
+      const cinta = parseDecimal(cintaRaw);
+      const arec = parseDecimal(arecRaw);
+      const err = document.getElementById('settings-error');
+
+      if (!Number.isFinite(cinta) || cinta <= 0) {
+        err.textContent = 'Introduce un largo de cinta válido (> 0 m).';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!Number.isFinite(arec) || arec <= 0) {
+        err.textContent = 'Introduce un ancho de tapiz de recepción válido (> 0 m).';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      state.settings.largo_cinta = Number(cinta.toFixed(3));
+      state.settings.a_rec = Number(arec.toFixed(3));
+      state.settings.auto_hide_s = Number.isFinite(autoHide) ? autoHide : 5;
+      state.settings.haptic = haptic;
+
+      saveState();
+      renderAll();
+      closeSettingsModal();
+      if (state.keypadOpen) resetAutoHideTimer();
+    }
+
+    /* =====================================================================
+       ENLACE DE EVENTOS
+       ===================================================================== */
+
+    function openFormulasModal() {
+      vibrate(10);
+      document.getElementById('formulas-modal').classList.remove('hidden');
+    }
+
+    function closeFormulasModal() {
+      document.getElementById('formulas-modal').classList.add('hidden');
+    }
+
+    function bindEvents() {
+      document.getElementById('btn-open-roca').addEventListener('click', () => {
+        vibrate(12);
+        setView('roca');
+      });
+      document.getElementById('btn-open-tel').addEventListener('click', () => {
+        vibrate(12);
+        setView('tel');
+      });
+
+      document.querySelectorAll('[data-go-home]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vibrate(10);
+          setView('home');
+        });
+      });
+
+      document.getElementById('btn-open-formulas').addEventListener('click', openFormulasModal);
+      document.getElementById('btn-close-formulas').addEventListener('click', closeFormulasModal);
+      document.getElementById('btn-ok-formulas').addEventListener('click', closeFormulasModal);
+      document.getElementById('formulas-modal').addEventListener('click', (ev) => {
+        if (ev.target.id === 'formulas-modal') closeFormulasModal();
+      });
+
+      document.getElementById('btn-settings-home').addEventListener('click', openSettingsModal);
+      document.querySelectorAll('[data-open-settings]').forEach((btn) => {
+        btn.addEventListener('click', openSettingsModal);
+      });
+      document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+      document.getElementById('btn-cancel-settings').addEventListener('click', closeSettingsModal);
+      document.getElementById('btn-save-settings').addEventListener('click', saveSettingsFromModal);
+
+      document.getElementById('settings-modal').addEventListener('click', (ev) => {
+        if (ev.target.id === 'settings-modal') closeSettingsModal();
+      });
+
+      ['set-cinta', 'set-arec'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('focus', function () {
+          try { this.select(); } catch (_e) {}
+        });
+      });
+
+      document.querySelectorAll('.field-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const calc = tile.dataset.calc;
+          const field = tile.dataset.field;
+          activateField(calc, field);
+        });
+      });
+
+      document.querySelectorAll('.btn-step').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          vibrate(12);
+          const calc = btn.dataset.stepCalc;
+          const field = btn.dataset.stepField;
+          const delta = Number(btn.dataset.stepVal);
+          state[calc][field] = applyFieldStep(state[calc][field], delta, 0, 2);
+          saveState();
+          renderAll();
+          if (state.keypadOpen) resetAutoHideTimer();
+        });
+      });
+
+      document.querySelectorAll('.field-phys-input').forEach((inp) => {
+        inp.addEventListener('focus', function () {
+          try { this.select(); } catch (_e) {}
+        });
+        inp.addEventListener('input', function () {
+          const calc = this.dataset.calc;
+          const field = this.dataset.field;
+          state[calc][field] = this.value;
+          saveState();
+          if (calc === 'roca') renderRoca();
+          if (calc === 'tel') renderTel();
+        });
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            const calc = this.dataset.calc;
+            const field = this.dataset.field;
+            const order = calc === 'roca' ? ROCA_ORDER : TEL_ORDER;
+            const nextField = order[(order.indexOf(field) + 1) % order.length];
+            const nextInp = document.getElementById(`${calc}-inp-${nextField}`);
+            if (nextInp) {
+              nextInp.focus();
+              nextInp.select();
+            }
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-kp]').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          handleKeypadPress(btn.dataset.kp);
+        });
+      });
+
+      document.getElementById('btn-hide-kp').addEventListener('click', () => {
+        vibrate(8);
+        hideKeypad();
+      });
+
+      document.getElementById('btn-clear-roca').addEventListener('click', () => {
+        vibrate(16);
+        state.roca = Object.assign({}, DEFAULT_ROCA_INPUTS);
+        saveState();
+        hideKeypad();
+        renderRoca();
+      });
+
+      document.getElementById('btn-clear-tel').addEventListener('click', () => {
+        vibrate(16);
+        state.tel = Object.assign({}, DEFAULT_TEL_INPUTS);
+        saveState();
+        hideKeypad();
+        renderTel();
+      });
+
+      document.addEventListener('click', (ev) => {
+        if (!state.keypadOpen) return;
+        const inTile = ev.target.closest('.field-tile');
+        const inKp = ev.target.closest('#mobile-keypad');
+        const inStep = ev.target.closest('.btn-step');
+        const inModal = ev.target.closest('.modal-card');
+        if (!inTile && !inKp && !inStep && !inModal) {
+          hideKeypad();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (isDesktopFine() && state.keypadOpen) hideKeypad();
+        else updateBodyPaddingForKeypad();
+      });
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    loadState();
+    bindEvents();
+    renderAll();
+    registerServiceWorker();
+  </script>
+</body>
+</html>
